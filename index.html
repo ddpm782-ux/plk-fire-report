@@ -550,9 +550,9 @@ function message(C){
   const LY=lyCum();
   L.push('',`📊 3) เปรียบเทียบห้วงเวลาเดียวกัน ปี ${seasonLbl(cur.date)} กับปี ${seasonLbl(LY.start)}`);
   if(!LY.n)L.push('• ยังไม่มีข้อมูลปีก่อน');
-  else{const h=chg(C.tot,LY.tot,'จุด');L.push(`• จุดความร้อนสะสม 1 ต.ค. – ${thDM(hotEnd())} ปีนี้ ${C.tot} จุด / ปีก่อน ${LY.tot} จุด (${h.t}${h.s?' หรือ '+h.s:''})`);
-    TY.forEach(([t,tn],i)=>{const c=chg(C.colT[i],LY.T[t],'จุด');if(C.colT[i]||LY.T[t])L.push(`  - ${tn} ${C.colT[i]} / ${LY.T[t]} (${c.t}${c.s?' '+c.s:''})`)});
-    const p=chg(C.pmEx,LY.pmEx,'วัน');L.push(`• วันที่ PM2.5 เกินมาตรฐาน 1 ต.ค. – ${thDM(cur.date)} ปีนี้ ${C.pmEx} วัน / ปีก่อน ${LY.pmEx} วัน (${p.t})`)}
+    else{const h=chg(C.tot,LY.tot,'จุด');L.push(`• จุดความร้อนสะสม 1 ต.ค. – ${thDM(hotEnd())} ปีนี้ ${C.tot} จุด / ปีก่อน ${LY.tot} จุด (${h.t}${h.s?' หรือ '+h.s:''}) แบ่งเป็น`);
+    TY.forEach(([t,tn],i)=>{const c=chg(C.colT[i],LY.T[t]||0,'จุด');L.push(`  - ${tn} ${c.t}`)});
+    const p=chg(C.pmEx,LY.pmEx||0,'วัน');L.push(`• วันที่ PM2.5 เกินมาตรฐาน 1 ต.ค. – ${thDM(cur.date)} ${p.t}`)}
   L.push('','⚠️ 4) สถานการณ์ภัยในพื้นที่',cur.events?cur.events.trim():'• ไม่มีรายงานสถานการณ์ภัย');
   L.push('',settings.close);
   return L.join('\n');
