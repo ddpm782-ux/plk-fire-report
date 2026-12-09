@@ -193,7 +193,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .evb{display:flex;flex-direction:column;flex:1}
 .evb .ev{flex:1}
 .ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.ev p{margin:0;white-space:pre-line;font-size:13px;line-height:1.38;background:#fff6f5;border-radius:10px;padding:7px 12px}
+.ev p{margin:0;white-space:pre-line;font-size:13px;line-height:1.38;background:#f1f5fb;border-radius:10px;padding:7px 12px}
 .ev .ph{display:grid;grid-template-columns:repeat(2,124px);gap:6px;align-content:start}
 .ev .ph.one{grid-template-columns:124px}
 .ev .ph img{width:124px;height:62px;object-fit:cover;border-radius:10px;display:block}
@@ -270,8 +270,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
     </details>
   </div>
 
-  <div class="card"><h2><b>4</b>สถานการณ์ภัยในพื้นที่</h2>
-    <div class="fld"><label for="events">รายละเอียด</label><textarea id="events" data-k="events" placeholder="เช่น ไฟป่า วาตภัย อัคคีภัย พื้นที่ได้รับผลกระทบ การช่วยเหลือ"></textarea></div>
+  <div class="card"><h2><b>4</b>ผลการดำเนินการป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5</h2>
+    <div class="fld"><label for="events">รายละเอียด</label><textarea id="events" data-k="events" placeholder="เช่น การลาดตระเวนและดับไฟป่า วาตภัย อัคคีภัย พื้นที่ได้รับผลกระทบ การช่วยเหลือ"></textarea></div>
     <p class="hint">ข้อความและรูปในข้อนี้เก็บไว้ในเครื่องที่กรอกเท่านั้น</p>
     <div class="row" style="margin-top:8px"><label class="btn" for="photo">แนบรูปภาพ (สูงสุด 4 รูป)</label><input id="photo" type="file" accept="image/*" multiple hidden><span class="hint" id="phCount" style="margin:0"></span></div>
     <div class="thumbs" id="thumbs" style="margin-top:8px"></div>
@@ -440,7 +440,7 @@ const IC={
  air:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>',
  fire:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.3-4 2.5-5 .2 1.8 1 2.8 2 3.3C11 8.5 11.3 5 12 2z"/></svg>',
  cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
- alert:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>'};
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>'};
 const head=(n,ic,ac,t,meta)=>`<div class="bh" style="--ac:${ac}"><span class="ic">${IC[ic]}${n?`<em>${n}</em>`:''}</span>${t}${meta?`<small>${meta}</small>`:''}</div>`;
 function gauge(pm,pk){
   const cx=89,cy=92,R=74,w=16,seg=PM.length,pt=a=>[cx+R*Math.cos(Math.PI*(1-a)),cy-R*Math.sin(Math.PI*(1-a))];
@@ -507,7 +507,7 @@ function render(){
        <div class="strip" aria-hidden="true">${strip}</div><div class="sl"><span>${thDM(C.start)}</span><span>${C.useC?'■ ยอดยกมา ':''}<span style="color:#e08a00">■ เกินมาตรฐาน</span> <span style="color:#3d8b0a">■ ไม่เกิน</span></span><span>${thDM(C.end)}</span></div></div></div>
 </div></div>
    <div class="box">${head(3,'cmp','#6d3fc0','เปรียบเทียบสถานการณ์ห้วงเวลาเดียวกัน',(hotEnd()===cur.date?`1 ต.ค. – ${thDM(cur.date)}`:`จุดความร้อน 1 ต.ค. – ${thDM(hotEnd())} · PM2.5 1 ต.ค. – ${thDM(cur.date)}`)+` · ปี ${seasonLbl(LY.start)} กับ ${seasonLbl(cur.date)}`)}<div class="bb">${cmpHTML(C,LY)}</div></div>
-   <div class="box evb">${head(4,'alert','#c2261b','สถานการณ์ภัยในพื้นที่','')}<div class="bb ev"><p>${cur.events?esc(cur.events):'<span class="empty">ไม่มีรายงานสถานการณ์ภัยในพื้นที่</span>'}</p>${ph?`<div class="ph${nPh===1?' one':''}">${ph}</div>`:''}</div></div>
+   <div class="box evb">${head(4,'ok','#0b2a5b','ผลการดำเนินการ','การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5')}<div class="bb ev"><p>${cur.events?esc(cur.events):'<span class="empty">ไม่มีรายงานผลการดำเนินการ</span>'}</p>${ph?`<div class="ph${nPh===1?' one':''}">${ph}</div>`:''}</div></div>
   </div>
   <div class="sh-ft">
    <div class="f1"><span class="ph"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><small>สายด่วนนิรภัย</small><b>1784</b></div></div>
@@ -553,7 +553,7 @@ function message(C){
     else{const h=chg(C.tot,LY.tot,'จุด');L.push(`• จุดความร้อนสะสม 1 ต.ค. – ${thDM(hotEnd())} ปีนี้ ${C.tot} จุด / ปีก่อน ${LY.tot} จุด (${h.t}${h.s?' หรือ '+h.s:''}) แบ่งเป็น`);
     TY.forEach(([t,tn],i)=>{const c=chg(C.colT[i],LY.T[t]||0,'จุด');L.push(`  - ${tn} ${c.t}`)});
     const p=chg(C.pmEx,LY.pmEx||0,'วัน');L.push(`• วันที่ PM2.5 เกินมาตรฐาน 1 ต.ค. – ${thDM(cur.date)} ${p.t}`)}
-  L.push('','⚠️ 4) สถานการณ์ภัยในพื้นที่',cur.events?cur.events.trim():'• ไม่มีรายงานสถานการณ์ภัย');
+  L.push('','✅ 4) ผลการดำเนินการ',cur.events?cur.events.trim():'• ไม่มีรายงานผลการดำเนินการ');
   L.push('',settings.close);
   return L.join('\n');
 }
