@@ -507,7 +507,7 @@ function render(){
        <div class="strip" aria-hidden="true">${strip}</div><div class="sl"><span>${thDM(C.start)}</span><span>${C.useC?'■ ยอดยกมา ':''}<span style="color:#e08a00">■ เกินมาตรฐาน</span> <span style="color:#3d8b0a">■ ไม่เกิน</span></span><span>${thDM(C.end)}</span></div></div></div>
 </div></div>
    <div class="box">${head(3,'cmp','#6d3fc0','เปรียบเทียบสถานการณ์ห้วงเวลาเดียวกัน',(hotEnd()===cur.date?`1 ต.ค. – ${thDM(cur.date)}`:`จุดความร้อน 1 ต.ค. – ${thDM(hotEnd())} · PM2.5 1 ต.ค. – ${thDM(cur.date)}`)+` · ปี ${seasonLbl(LY.start)} กับ ${seasonLbl(cur.date)}`)}<div class="bb">${cmpHTML(C,LY)}</div></div>
-   <div class="box evb">${head(4,'ok','#0b2a5b','ผลการดำเนินการ','การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5')}<div class="bb ev"><p>${cur.events?esc(cur.events):'<span class="empty">ไม่มีรายงานผลการดำเนินการ</span>'}</p>${ph?`<div class="ph${nPh===1?' one':''}">${ph}</div>`:''}</div></div>
+   <div class="box evb">${head(4,'ok','#0b2a5b','ผลการดำเนินการ','การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5')}<div class="bb ev"><p>${cur.events?esc(cur.events):'<span class="empty">-</span>'}</p>${ph?`<div class="ph${nPh===1?' one':''}">${ph}</div>`:''}</div></div>
   </div>
   <div class="sh-ft">
    <div class="f1"><span class="ph"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><small>สายด่วนนิรภัย</small><b>1784</b></div></div>
