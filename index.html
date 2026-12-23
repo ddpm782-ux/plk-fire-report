@@ -159,6 +159,18 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .vrE .ch .td .d{color:#0b2a5b;font-weight:700}
 .vrE .th{position:absolute;left:30px;right:0;border-top:1.5px dashed #ef4444}
 .vrE .th span{position:absolute;left:0;top:-7px;font-size:8.5px;color:#ef4444;background:#eef4ff;padding-right:2px}
+/* N/A */
+.na{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;cursor:pointer;font-size:14.5px;line-height:1.4}
+.na input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#c2261b}
+.na small{display:block;color:var(--mut);font-size:12.5px}
+.na.on{border-style:solid;border-color:#e8a29b;background:color-mix(in srgb,#c2261b 9%,transparent)}
+.naw{margin-top:8px;padding:9px 12px;border-radius:10px;background:#fff4e5;color:#7a3d00;border:1px solid #ffd3a6;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.naw[hidden]{display:none}
+.naw button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #c2261b;background:#fff;color:#c2261b;font-weight:600;cursor:pointer}
+.nab{display:inline-block;font:700 13px Kanit,sans-serif;color:#fff;background:#8a97aa;border-radius:7px;padding:1px 8px}
+.tot.na-t{max-width:150px}
+.tot.na-t b{color:#6b7a90;font-size:26px}
+.tot.na-t span{display:block;font-size:10px;line-height:1.3}
 /* PM2.5 */
 .pm{display:grid;grid-template-columns:170px 178px minmax(0,1fr);gap:12px;align-items:center}
 .gauge svg{display:block;width:160px;height:94px;margin:0 auto}
@@ -216,11 +228,13 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 /* ผลการดำเนินการ */
 .evb{display:flex;flex-direction:column;flex:1}
 .evb .ev{flex:1}
-.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ev.hasph{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.ev.phb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.ev.phb .ph{min-height:0;height:auto}
 .ev p{margin:0;white-space:pre-line;font-size:13px;line-height:1.38;background:#f1f5fb;border-radius:10px;padding:7px 12px}
-.ev .ph{display:grid;grid-template-columns:repeat(2,124px);gap:6px;align-content:start}
-.ev .ph.one{grid-template-columns:124px}
-.ev .ph img{width:124px;height:62px;object-fit:cover;border-radius:10px;display:block}
+.ev .ph{display:grid;gap:6px;min-height:170px;height:100%}
+.ev .ph div{border-radius:10px;background:#f1f5fb center/contain no-repeat;min-height:0;min-width:0}
 .sh-ft{background:linear-gradient(90deg,#08214a,#0d2f66);color:#fff;padding:6px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:3px solid #ffc727}
 .sh-ft .sep{width:1.5px;align-self:stretch;background:#ffffff40;margin:2px 0}
 .sh-ft small{display:block;font:500 11.5px/1.15 Kanit,sans-serif;color:#fff}
@@ -265,6 +279,9 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
     <p class="hint">กรอกจำนวนจุดรายอำเภอแยกตามประเภทพื้นที่ (ช่องว่าง = 0) ระบบรวมยอดรายวันและยอดสะสมตั้งแต่ 1 ต.ค. ให้เอง</p>
     <table class="mx" id="fHot"></table>
     <div class="fld" style="margin-top:8px"><label for="hotSrc">แหล่งข้อมูล / รอบดาวเทียม</label><input id="hotSrc" data-k="hotSrc" placeholder="GISTDA รอบ 02.00 น."></div>
+    <div class="naw" id="naWarn" hidden></div>
+    <label class="na" id="naHotRow"><input type="checkbox" id="naHot" data-k="naHot"><span><b>N/A ไม่มีข้อมูลจุดความร้อนประจำวัน</b><small>ใช้เมื่อ GISTDA ไม่อัปเดต หรือประมวลผลข้อมูลไม่ได้ อินโฟและข้อความไลน์จะแสดง N/A ส่วนยอดสะสมนับถึงวันล่าสุดที่มีข้อมูล</small></span></label>
+    <div class="fld" id="naHotNoteBox" style="margin-top:8px" hidden><label for="naHotNote">หมายเหตุ (แสดงในอินโฟและข้อความไลน์)</label><input id="naHotNote" data-k="naHotNote" placeholder="GISTDA ไม่สามารถประมวลผลข้อมูลได้"></div>
     <details class="subcard" id="carryBox" hidden><summary>ยอดยกมา (กรอกครั้งเดียว)</summary>
       <p class="hint">ยอดสะสมตั้งแต่ 1 ต.ค. จนถึงวันที่ระบุ สำหรับช่วงที่ยังไม่ได้กรอกรายวันในระบบ ระบบจะบวกข้อมูลรายวันหลังวันนี้ต่อให้เอง</p>
       <div class="fld" style="max-width:220px"><label for="cTo">ยอดสะสมถึงวันที่</label><input type="date" id="cTo"></div>
@@ -285,6 +302,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
       <div class="fld"><label for="vrDate">เป็นค่าของวันที่</label><input id="vrDate" data-k="vrDate" placeholder="เช่น 12 ธ.ค. 69"></div>
     </div>
     <p class="hint" style="margin-top:8px">ค่าระบายอากาศดึงจากระบบ PHITSANULOK FIRE &amp; AIR ให้เอง (กรมอุตุนิยมวิทยา สถานีพิษณุโลก) กรอกทับได้ · เกณฑ์: ไม่ดี &lt; 2,000 · ปานกลาง 2,000–4,000 · ดี 4,000–8,000 · ดีมาก &gt; 8,000</p>
+    <label class="na" id="naPmRow"><input type="checkbox" id="naPm" data-k="naPm"><span><b>N/A ไม่มีข้อมูล PM2.5</b><small>สถานีไม่รายงานค่า หรือค่าใช้ไม่ได้ ไม่นับวันนี้ในจำนวนวันที่เกินมาตรฐาน</small></span></label>
+    <label class="na" id="naVrRow"><input type="checkbox" id="naVr" data-k="naVr"><span><b>N/A ไม่มีข้อมูลอัตราการระบายอากาศ</b><small>กรมอุตุนิยมวิทยาไม่มีค่า หรือประมวลผลไม่ได้</small></span></label>
   </div>
 
   <div class="card"><h2><b>3</b>เปรียบเทียบห้วงเวลาเดียวกันกับปีก่อน</h2>
@@ -376,7 +395,7 @@ const hotDay=rec=>hotHas(rec)?AMP.reduce((a,[c])=>a+hotAmp(rec,c),0):null;
 const TCODE=Object.fromEntries(TY.map(t=>[t[0],1]));
 function cumulAuto(A){
   const end=cur.date,start=seasonStart(end),M={};AMP.forEach(([c])=>{M[c]={};TY.forEach(([t])=>M[c][t]=num(A.cum?.[c]?.[t])||0)});
-  const ser=A.pm?.series||[],strip=ser.map((v,i)=>({d:addD(start,i),v:num(v)}));const vals=strip.filter(x=>x.v!=null);
+  const ser=A.pm?.series||[],strip=ser.map((v,i)=>({d:addD(start,i),v:num(v)}));if(cur.naPm){const l=strip.at(-1);if(l&&l.d===end)l.v=null}const vals=strip.filter(x=>x.v!=null);
   const rowT=AMP.map(([c])=>TY.reduce((a,[t])=>a+M[c][t],0)),colT=TY.map(([t])=>AMP.reduce((a,[c])=>a+M[c][t],0));
   return {start,end,M,rowT,colT,tot:rowT.reduce((a,b)=>a+b,0),pmEx:vals.filter(x=>x.v>PM_STD).length,pmDays:vals.length,days:strip.length,strip,useC:false,auto:true};
 }
@@ -389,7 +408,7 @@ function cumul(){
   for(let d=start;d<=end;d=addD(d,1)){
     const r=d===end?cur:reports[d];
     if(d<=from&&useC){strip.push({d,k:'c'});continue}
-    if(r){if(hotHas(r))hotDays++;AMP.forEach(([c])=>TY.forEach(([t])=>M[c][t]+=hotCell(r,c,t)));const v=num(r.pm);if(v!=null){pmDays++;if(v>PM_STD)pmEx++}strip.push({d,v})}else strip.push({d,v:null});
+    if(r){if(hotHas(r))hotDays++;AMP.forEach(([c])=>TY.forEach(([t])=>M[c][t]+=hotCell(r,c,t)));const v=(d===end&&cur.naPm)?null:num(r.pm);if(v!=null){pmDays++;if(v>PM_STD)pmEx++}strip.push({d,v})}else strip.push({d,v:null});
   }
   const rowT=AMP.map(([c])=>TY.reduce((a,[t])=>a+M[c][t],0));
   const colT=TY.map(([t])=>AMP.reduce((a,[c])=>a+M[c][t],0));
@@ -426,15 +445,28 @@ function fillCarry(){
   document.querySelectorAll('[data-c]').forEach(el=>{const [c,t]=el.dataset.c.split('.');el.value=carry.hot?.[c]?.[t]??''});carryTotals();
 }
 function carryTotals(){AMP.forEach(([c])=>{let s=0;TY.forEach(([t])=>s+=num(document.querySelector(`[data-c="${c}.${t}"]`).value)||0);$('#crt'+c).textContent=s})}
+function naUI(){
+  [['naHot','naHotRow'],['naPm','naPmRow'],['naVr','naVrRow']].forEach(([k,r])=>{const e=$('#'+r);if(e)e.classList.toggle('on',!!cur[k])});
+  const nb=$('#naHotNoteBox');if(nb)nb.hidden=!cur.naHot;
+  const w=$('#naWarn');if(!w)return;const yd=addD(cur.date,-1),hd=cur.auto?.hotDate;
+  if(hd&&hd<yd&&!cur.naHot){w.hidden=false;w.innerHTML=`<span>GISTDA ยังไม่มีข้อมูลจุดความร้อนวันที่ <b>${thShort(yd)}</b> ตอนนี้แสดงข้อมูลของวันที่ ${thShort(hd)} แทน</span><button type="button" id="naQuick">ทำเครื่องหมาย N/A</button>`;
+    $('#naQuick').onclick=()=>{cur.naHot=true;cur.naHotDate=yd;dirty=true;fillForm();render();queueSave()}}
+  else w.hidden=true;
+}
+const naHotD=()=>cur.naHotDate||addD(cur.date,-1);
+const naGap=(short)=>{const e=naHotD(),hd=cur.auto?.hotDate,st=hd&&hd<e?addD(hd,1):e;return st<e?thDM(st)+' – '+(short?thDM(e):thShort(e)):(short?thDM(e):thShort(e))};
+const naNote=()=>(cur.naHotNote||'').trim()||'GISTDA ไม่สามารถประมวลผลข้อมูลได้';
 function fillForm(){
-  document.querySelectorAll('[data-k]').forEach(el=>{const v=getK(cur,el.dataset.k);el.value=v??''});
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=getK(cur,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});naUI();
   $('#sOpen').value=settings.open;$('#sClose').value=settings.close;
   thumbs();
 }
 document.addEventListener('input',e=>{
   const el=e.target;if(el.dataset&&el.dataset.c!=null){carryTotals();return}
   if(!el.dataset||!el.dataset.k)return;
-  setK(cur,el.dataset.k,el.type==='number'?num(el.value):el.value);
+  setK(cur,el.dataset.k,el.type==='checkbox'?el.checked:el.type==='number'?num(el.value):el.value);
+  if(el.dataset.k==='naHot')cur.naHotDate=el.checked?addD(cur.date,-1):'';
+  if(el.type==='checkbox')naUI();
   if(/^(hot\.|pm$)/.test(el.dataset.k))cur.manual=true;if(/^vr/.test(el.dataset.k))cur.vrManual=true;
   dirty=true;render();queueSave();
 });
@@ -473,20 +505,20 @@ const head=(n,ic,ac,t,meta)=>`<div class="bh" style="--ac:${ac}"><span class="ic
 const VR=[[2000,'ไม่ดี','#ef4444','#fff','อากาศนิ่ง ฝุ่นสะสมง่าย'],[4000,'ปานกลาง','#f59e0b','#3b2600','ระบายได้บ้าง ฝุ่นยังสะสมได้'],[8000,'ดี','#22c55e','#06301a','ระบายอากาศได้ดี'],[1e12,'ดีมาก','#0ea5e9','#fff','ระบายได้ดีมาก ฝุ่นไม่สะสม']];
 const VRB=[0,2000,4000,8000,12000];
 const vrCls=v=>VR.findIndex(x=>v<x[0]);
-function vrCtx(P){const v=num(cur.vr),k=v==null?-1:vrCls(v),t=trend(v,num(cur.auto?.vr?.prev??P?.vr),.5),X=k<0?null:VR[k];let pos=0;if(v!=null){const lo=VRB[k],hi=VRB[k+1];pos=(k+Math.min(1,Math.max(0,(v-lo)/(hi-lo))))/4*100}
+function vrCtx(P){const NAV=!!cur.naVr,v=NAV?null:num(cur.vr),k=v==null?-1:vrCls(v),t=trend(v,num(cur.auto?.vr?.prev??P?.vr),.5),X=k<0?null:VR[k];let pos=0;if(v!=null){const lo=VRB[k],hi=VRB[k+1];pos=(k+Math.min(1,Math.max(0,(v-lo)/(hi-lo))))/4*100}
  const pm=num(cur.pm),warn=X&&pm!=null&&pm>PM_STD&&k<=1;
- const AH=cur.auto?.vr?.hist,AD=cur.auto?.vr?.date,end=(AH&&AD)?AD:cur.date;const hist=[];for(let i=6;i>=0;i--){const d=new Date(end+'T00:00:00');d.setDate(d.getDate()-i);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let hv;if(AH&&AD){hv=num(AH[key])}else{const r=key===cur.date?cur:reports[key];hv=num(r?.vr)}hist.push({d:d.getDate(),v:hv,today:i===0})}
+ const AH=cur.auto?.vr?.hist,AD=cur.auto?.vr?.date,end=(AH&&AD)?AD:cur.date;const hist=[];for(let i=6;i>=0;i--){const d=new Date(end+'T00:00:00');d.setDate(d.getDate()-i);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let hv;if(NAV&&i===0){hv=null}else if(AH&&AD){hv=num(AH[key])}else{const r=key===cur.date?cur:reports[key];hv=num(r?.vr)}hist.push({d:d.getDate(),v:hv,today:i===0})}
  const fmtV=x=>Math.round(x).toLocaleString('en-US');
  const vcol=X?(k===1?'#b45309':X[2]):'#8a97aa';
  const trTxt=t.k!=='na'?`<em style="color:${t.k==='up'?'#169b3b':t.k==='down'?'#e0261b':'#2457d6'}">${tri(t.k)} ${TW[t.k]} ${fmtV(Math.abs(t.d))} จากวันก่อน</em>`:'';
- const msg=X?(warn?'เฝ้าระวังฝุ่นสะสม':X[4]):'ยังไม่มีข้อมูล';
+ const msg=NAV?'ไม่มีข้อมูล / ประมวลผลไม่ได้':X?(warn?'เฝ้าระวังฝุ่นสะสม':X[4]):'ยังไม่มีข้อมูล';
  const wind='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg>';
- const lab=`<span class="lb">อัตราการระบายอากาศ<small>${cur.vrDate?'ค่าของวันที่ '+esc(cur.vrDate)+' · ':''}กรมอุตุนิยมวิทยา</small></span>`;
- return {v,k,t,X,pos,warn,hist,fmtV,vcol,trTxt,msg,wind,lab}}
+ const lab=`<span class="lb">อัตราการระบายอากาศ<small>${cur.vrDate&&!cur.naVr?'ค่าของวันที่ '+esc(cur.vrDate)+' · ':''}กรมอุตุนิยมวิทยา</small></span>`;
+ return {v,k,t,X,pos,warn,hist,fmtV,vcol,trTxt,msg,wind,lab,NAV}}
 const VRSTY={
 /* E กราฟ 7 วัน */
 E:c=>{const mx=Math.max(2600,...c.hist.map(h=>(h.v||0)*1.15));const bars=c.hist.map(h=>{const X=h.v==null?null:VR[vrCls(h.v)];return `<div class="b${h.today?' td':''}"><span class="n">${h.v==null?'':h.v<1000?Math.round(h.v):(h.v/1000).toFixed(1)+'k'}</span><i style="height:${h.v==null?2:Math.max(3,h.v/mx*40)}px;background:${X?X[2]:'#dfe5ee'}"></i><span class="d">${h.d}</span></div>`}).join('');
- return `<div class="vrE"><div class="vh"><span class="wi">${c.wind}</span>${c.lab}</div><div class="vv"><b style="color:${c.vcol}">${c.v==null?'–':c.fmtV(c.v)}</b><span>ตร.ม./วินาที</span></div><div class="ch"><div class="th" style="bottom:${12+2000/mx*40}px"><span>2,000</span></div>${bars}</div><div class="vx">${c.X?`<span class="pill" style="background:${c.X[2]};color:${c.X[3]}">${c.X[1]}</span>`:''}<small>${c.msg}</small>${c.trTxt}</div></div>`}
+ return `<div class="vrE"><div class="vh"><span class="wi">${c.wind}</span>${c.lab}</div><div class="vv"><b style="color:${c.vcol}">${c.NAV?'N/A':c.v==null?'–':c.fmtV(c.v)}</b><span>ตร.ม./วินาที</span></div><div class="ch"><div class="th" style="bottom:${12+2000/mx*40}px"><span>2,000</span></div>${bars}</div><div class="vx">${c.NAV?'<span class="pill" style="background:#8a97aa;color:#fff">N/A</span>':c.X?`<span class="pill" style="background:${c.X[2]};color:${c.X[3]}">${c.X[1]}</span>`:''}<small>${c.msg}</small>${c.NAV?'':c.trTxt}</div></div>`}
 };
 
 function vrBlock(P){return VRSTY.E(vrCtx(P))}
@@ -515,9 +547,9 @@ function render(){
   /* ฟอร์ม: ยอดรวมแถว/คอลัมน์ */
   AMP.forEach(([c])=>$('#rt'+c).textContent=hotAmp(cur,c));
   TY.forEach(([t])=>$('#ct'+t).textContent=AMP.reduce((a,[c])=>a+hotCell(cur,c,t),0));
-  const dTot=hotDay(cur);$('#ctAll').textContent=dTot??0;
+  $('#ctAll').textContent=hotDay(cur)??0;const NAH=!!cur.naHot,dTot=NAH?null:hotDay(cur);
   /* 1 จุดความร้อน */
-  const ht=trend(dTot,cur.auto?.prevDayTot??hotDay(P),.5);
+  const ht=NAH?{k:'na',d:null}:trend(dTot,cur.auto?.prevDayTot??hotDay(P),.5);
   const shadow=AMP.map(([c])=>`<path d="${MAP.d[c].d}" fill="#c9d4e3" stroke="#c9d4e3" stroke-width="3" transform="translate(5,7)"/>`).join('');
   const paths=AMP.map(([c])=>{const v=dTot==null?null:hotAmp(cur,c),col=v==null?'#f4f6f9':HC[hCls(v)][2];return `<path d="${MAP.d[c].d}" fill="${col}" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>`}).join('');
   const labels=AMP.map(([c,n])=>{const m=MAP.d[c],v=dTot==null?null:hotAmp(cur,c);return `<g transform="translate(${m.rx},${m.ry})"><text y="-26" text-anchor="middle" font-family="Kanit" font-size="18" font-weight="500" fill="#0b2a5b" stroke="#fff" stroke-width="4" paint-order="stroke">${n}</text><circle r="17" fill="${v?'#d2481a':'#fff'}" stroke="${v?'#fff':'#9fb0c6'}" stroke-width="2.5"/><text y="7" text-anchor="middle" font-family="Kanit" font-size="20" font-weight="700" fill="${v?'#fff':'#5a6b82'}">${v==null?'–':v}</text></g>`}).join('');
@@ -526,11 +558,11 @@ function render(){
   const hRows=AMP.map(([c,n],i)=>`<tr class="${C.rowT[i]===topRow?'top1':''}"><td class="a">${n}</td>${TY.map(([t])=>{const v=C.M[c][t],h=heat(v,mxCell);return h?`<td style="background:${h[0]};color:${h[1]}">${v}</td>`:'<td class="z">–</td>'}).join('')}<td class="t">${C.rowT[i]}</td></tr>`).join('');
   const stk=C.tot?TY.map(([t,tn,,,col],i)=>{const p=C.colT[i]/C.tot*100;return p?`<span style="width:${p}%;background:${col}" title="${tn}">${p>=7?Math.round(p)+'%':''}</span>`:''}).join(''):'';
   /* 2 PM2.5 */
-  const pm=num(cur.pm),pk=pm==null?-1:pmCls(pm),pt=trend(pm,num(cur.auto?.pm?.prev??P?.pm),.05);
+  const pm=cur.naPm?null:num(cur.pm),pk=pm==null?-1:pmCls(pm),pt=trend(pm,num(cur.auto?.pm?.prev??P?.pm),.05);
   const pmCol=pk<0?'#8a97aa':pk===2?'#8a6d00':pk===1?'#3d8b0a':pk===0?'#0a8fc4':PM[pk][2];
   const strip=C.strip.map(s=>`<i style="background:${s.k==='c'?'#e7dccf':s.v==null?'#eef1f5':s.v>PM_STD?(s.v>75?'#f04646':'#ffa200'):'#9fd99a'}"></i>`).join('');
   const exPct=C.pmDays?Math.round(C.pmEx/C.pmDays*100):null;
-  const ph=(cur.photos||[]).slice(0,MAXPH).map((p,i)=>`<img src="${esc(p)}" alt="ภาพการดำเนินการ ${i+1}">`).join('');
+  const ph=(cur.photos||[]).slice(0,MAXPH).map((p,i)=>`<div role="img" aria-label="ภาพการดำเนินการ ${i+1}" data-src="${esc(p)}" style="background-image:url('${esc(p)}')"></div>`).join('');
   const nPh=Math.min(MAXPH,(cur.photos||[]).length);
   $('#sheet').innerHTML=`
   <div class="sh-hd"><div class="ov"></div><div class="ov2"></div>
@@ -538,24 +570,24 @@ function render(){
    <div class="tx"><div class="l1">สถานการณ์ไฟป่า หมอกควัน และฝุ่นละอองขนาดเล็ก PM2.5</div><div class="l2">จังหวัดพิษณุโลก <span class="yr">ปี ${seasonFull(cur.date)}</span></div><span class="dt">ประจำวันที่ ${thDay(cur.date)} เวลา ${esc(cur.repTime||'09.00')} น.</span></div>
    <div class="gov"><img src="gov-cut.png" alt="นายเกียรติศักดิ์ ตรงศิริ"><div class="nm"><b>นายเกียรติศักดิ์ ตรงศิริ</b><span>ผู้ว่าราชการจังหวัดพิษณุโลก</span></div></div></div>
   <div class="sh-bd">
-   <div class="box">${head(1,'fire','#e8501f','จุดความร้อน (Hotspot)',[esc(cur.hotSrc),cur.auto?.hotDate?'ข้อมูลวันที่ '+thShort(cur.auto.hotDate):''].filter(Boolean).join(' · '))}<div class="bb"><div class="hs">
-    <div><div class="cap">ประจำวัน${cur.auto?.hotDate?'ที่ '+thShort(cur.auto.hotDate):''}</div><div class="mapw"><svg viewBox="0 0 ${MAP.W+24} ${MAP.H+18}" role="img" aria-label="แผนที่จุดความร้อนรายอำเภอประจำวัน"><g transform="translate(10,6)">${shadow}${paths}${labels}</g></svg>
-     <div class="tot"><b>${dTot==null?'–':dTot}</b><span>${cur.auto?.hotDate?'จุด ('+thDM(cur.auto.hotDate)+')':'จุด วันนี้'}</span>${ht.k!=='na'?`<div style="font:600 11px Kanit;color:${TCOL[ht.k]}">${tri(ht.k)} ${TW[ht.k]}${ht.k==='flat'?'':' '+Math.abs(ht.d)+' จุด'}</div>`:''}</div></div>
+   <div class="box">${head(1,'fire','#e8501f','จุดความร้อน (Hotspot)',[esc(cur.hotSrc),NAH?'ประจำวันที่ '+thShort(naHotD())+' N/A':cur.auto?.hotDate?'ข้อมูลวันที่ '+thShort(cur.auto.hotDate):''].filter(Boolean).join(' · '))}<div class="bb"><div class="hs">
+    <div><div class="cap">ประจำวัน${NAH?'ที่ '+thShort(naHotD())+' <span class="nab">N/A</span>':cur.auto?.hotDate?'ที่ '+thShort(cur.auto.hotDate):''}</div><div class="mapw"><svg viewBox="0 0 ${MAP.W+24} ${MAP.H+18}" role="img" aria-label="แผนที่จุดความร้อนรายอำเภอประจำวัน"><g transform="translate(10,6)">${shadow}${paths}${labels}</g></svg>
+     <div class="tot${NAH?' na-t':''}"><b>${NAH?'N/A':dTot==null?'–':dTot}</b><span>${NAH?'ไม่มีข้อมูล ('+thDM(naHotD())+')<br>'+esc(naNote()):cur.auto?.hotDate?'จุด ('+thDM(cur.auto.hotDate)+')':'จุด วันนี้'}</span>${ht.k!=='na'?`<div style="font:600 11px Kanit;color:${TCOL[ht.k]}">${tri(ht.k)} ${TW[ht.k]}${ht.k==='flat'?'':' '+Math.abs(ht.d)+' จุด'}</div>`:''}</div></div>
      <div class="lg">${HC.map(h=>`<span><i style="background:${h[2]};border:1px solid #d5deeb"></i>${h[1]}</span>`).join('')}<span>จุด</span></div></div>
-    <div><div class="cum"><div class="lb">สรุปภาพรวมการเกิดจุดความร้อนสะสม<span>ตั้งแต่ ${thShort(C.start)} – ${thShort(cur.auto?.hotDate||C.end)}</span></div><div class="n">${C.tot}<small>จุด รวมทั้งจังหวัด</small></div></div>
+    <div><div class="cum"><div class="lb">สรุปภาพรวมการเกิดจุดความร้อนสะสม<span>ตั้งแต่ ${thShort(C.start)} – ${thShort(cur.auto?.hotDate||C.end)}${NAH?' · '+naGap(true)+' ไม่มีข้อมูล':''}</span></div><div class="n">${C.tot}<small>จุด รวมทั้งจังหวัด</small></div></div>
      <table class="hmt"><thead><tr><th class="a">อำเภอ</th>${TY.map(t=>`<th>${t[2]}<i style="background:${t[4]}"></i></th>`).join('')}<th class="t">รวม</th></tr></thead><tbody>${hRows}</tbody>
      <tfoot><tr><td class="a">รวม</td>${C.colT.map(v=>`<td>${v}</td>`).join('')}<td class="t">${C.tot}</td></tr></tfoot></table>
      ${C.tot?`<div class="stk" aria-label="สัดส่วนตามประเภทพื้นที่">${stk}</div>`:''}
     </div></div></div></div>
    <div class="box">${head(2,'air','#0e9384','คุณภาพอากาศ PM2.5 และการระบายอากาศ','สถานีสวนชมน่านเฉลิมพระเกียรติ อ.เมืองพิษณุโลก · '+(cur.auto?'ค่าเฉลี่ย 24 ชม. ณ ':'เวลา ')+esc(cur.pmTime||'–')+' น.')}<div class="bb">
-     <div class="pm"><div class="gauge">${gauge(pm,pk)}<div class="v"><b style="color:${pmCol}">${pm==null?'–':fmt(pm,1)}</b><span>มคก./ลบ.ม.</span>${pt.k!=='na'?`<span class="tr" style="color:${TCOL[pt.k]}">${tri(pt.k)} ${TW[pt.k]} ${fmt(Math.abs(pt.d),1)} จากวันก่อน</span>`:''}</div></div>
+     <div class="pm"><div class="gauge">${gauge(pm,pk)}<div class="v"><b style="color:${pmCol}">${cur.naPm?'N/A':pm==null?'–':fmt(pm,1)}</b><span>${cur.naPm?'ไม่มีข้อมูล':'มคก./ลบ.ม.'}</span>${pt.k!=='na'?`<span class="tr" style="color:${TCOL[pt.k]}">${tri(pt.k)} ${TW[pt.k]} ${fmt(Math.abs(pt.d),1)} จากวันก่อน</span>`:''}</div></div>
       <div class="pml">${PM.map((p,i)=>`<div class="${pk===i?'on':''}"><i style="background:${p[2]}"></i><span>${p[1]}</span><span>${i===4?'> 75':(PMB[i]+(i?'.1':''))+'–'+p[0]}</span></div>`).join('')}</div>
       <div class="exd"><div class="h">วันที่ค่า PM2.5 เกินมาตรฐาน (> 37.5 มคก./ลบ.ม.)<span>สะสม ${thShort(C.start)} – ${thShort(C.end)}</span></div>
        <div class="nn"><b>${C.pmEx}</b><em>วัน</em><span>จากวันที่มีข้อมูล<b>${C.pmDays} วัน${exPct==null?'':' ('+exPct+'%)'}</b></span></div>
        <div class="strip" aria-hidden="true">${strip}</div><div class="sl"><span>${thDM(C.start)}</span><span>${C.useC?'■ ยอดยกมา ':''}<span style="color:#e08a00">■ เกินมาตรฐาน</span> <span style="color:#3d8b0a">■ ไม่เกิน</span></span><span>${thDM(C.end)}</span></div></div></div>
 ${vrBlock(P)}</div></div>
    <div class="box">${head(3,'cmp','#6d3fc0','เปรียบเทียบสถานการณ์ห้วงเวลาเดียวกัน',(hotEnd()===cur.date?`1 ต.ค. – ${thDM(cur.date)}`:`จุดความร้อน 1 ต.ค. – ${thDM(hotEnd())} · PM2.5 1 ต.ค. – ${thDM(cur.date)}`)+` · ปี ${seasonLbl(LY.start)} กับ ${seasonLbl(cur.date)}`)}<div class="bb">${cmpHTML(C,LY)}</div></div>
-   <div class="box evb">${head(4,'ok','#0b2a5b','ผลการดำเนินการ','การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5')}<div class="bb ev"><p>${cur.events&&cur.events.trim()?esc(cur.events):'<span class="empty">-</span>'}</p>${ph?`<div class="ph${nPh===1?' one':''}">${ph}</div>`:''}</div></div>
+   <div class="box evb">${head(4,'ok','#0b2a5b','ผลการดำเนินการ','การป้องกันและแก้ไขปัญหาไฟป่า หมอกควัน และ PM2.5')}<div class="bb ev${ph?(nPh>=3?' phb':' hasph'):''}"><p>${cur.events&&cur.events.trim()?esc(cur.events):'<span class="empty">-</span>'}</p>${ph?`<div class="ph" id="evPh">${ph}</div>`:''}</div></div>
   </div>
   <div class="sh-ft">
    <div class="f1"><span class="ph"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><small>สายด่วนนิรภัย</small><b>1784</b></div></div>
@@ -571,30 +603,32 @@ ${vrBlock(P)}</div></div>
   $('#copyPrev').closest('.row').style.display=cur.auto?'none':'';
   const ai=$('#autoInfo');if(cur.auto?.at){ai.hidden=false;ai.innerHTML=`<b>✓ ข้อมูลจากระบบ PHITSANULOK FIRE &amp; AIR</b> ณ ${esc(cur.auto.at)} น.${cur.auto.hotDate?' · จุดความร้อนเป็นข้อมูล GISTDA วันที่ '+thShort(cur.auto.hotDate):''} · ตรวจทานและแก้ไขตัวเลขได้ในช่องกรอก`}else ai.hidden=true;
   $('#prevInfo').textContent=P?'เทียบกับข้อมูลวันที่ '+thDate(P.date):'ยังไม่มีข้อมูลวันก่อนหน้า (ลูกศรจะแสดงเมื่อมีข้อมูล 2 วัน)';
-  fit();
+  fit();layoutPh();
 }
 
 /* ---------- LINE message ---------- */
 function message(C){
   C=C||cumul();const P=prevRep(),L=[];
   L.push(settings.open.replace('{วันที่}',thDate(cur.date)),'');
-  const dTot=hotDay(cur),ht=trend(dTot,cur.auto?.prevDayTot??hotDay(P),.5);
+  const NAH=!!cur.naHot,dTot=NAH?null:hotDay(cur),ht=trend(dTot,cur.auto?.prevDayTot??hotDay(P),.5);
   L.push(`🔥 1) จุดความร้อน (Hotspot)${cur.hotSrc?' '+cur.hotSrc:''}`);
-  L.push('▪️ ประจำวัน'+(cur.auto?.hotDate?' (ข้อมูลวันที่ '+thShort(cur.auto.hotDate)+')':''));
-  if(dTot==null)L.push('• ยังไม่มีข้อมูล');
+  L.push('▪️ ประจำวัน'+(NAH?' (ข้อมูลวันที่ '+thShort(naHotD())+')':cur.auto?.hotDate?' (ข้อมูลวันที่ '+thShort(cur.auto.hotDate)+')':''));
+  if(NAH)L.push('• N/A ไม่มีข้อมูล ('+naNote()+')');
+  else if(dTot==null)L.push('• ยังไม่มีข้อมูล');
   else if(!dTot)L.push('• ไม่พบจุดความร้อนในพื้นที่จังหวัด'+(ht.k==='na'||ht.k==='flat'?'':' ('+TW[ht.k]+' '+Math.abs(ht.d)+' จุด จากวันก่อน)'));
   else{L.push(`• รวม ${dTot} จุด${ht.k==='na'?'':' ('+TW[ht.k]+(ht.k==='flat'?'':' '+Math.abs(ht.d)+' จุด')+' จากวันก่อน)'}`);
     AMP.forEach(([c,n])=>{const v=hotAmp(cur,c);if(!v)return;const ty=TY.filter(([t])=>hotCell(cur,c,t)).map(([t,tn])=>tn+' '+hotCell(cur,c,t)).join(', ');L.push(`  - อ.${n} ${v} จุด (${ty})`)})}
-  L.push(`▪️ สะสม ${thShort(C.start)} – ${thShort(cur.auto?.hotDate||C.end)}`);
+  L.push(`▪️ สะสม ${thShort(C.start)} – ${thShort(cur.auto?.hotDate||C.end)}${NAH?' (วันที่ '+naGap(false)+' ไม่มีข้อมูล)':''}`);
   if(!C.tot)L.push('• ไม่พบจุดความร้อน');
   else{L.push(`• รวม ${C.tot} จุด`);
     L.push('• แยกตามประเภทพื้นที่');TY.forEach(([t,tn],i)=>{if(C.colT[i])L.push(`  - ${tn} ${C.colT[i]} จุด (${fmt(C.colT[i]/C.tot*100,1)}%)`)});
     const top=AMP.map(([c,n],i)=>[n,C.rowT[i]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
     L.push('• อำเภอที่พบมากที่สุด '+top.map(([n,v])=>`อ.${n} ${v} จุด`).join(', '))}
-  const pm=num(cur.pm),pt=trend(pm,num(cur.auto?.pm?.prev??P?.pm),.05);
+  const pm=cur.naPm?null:num(cur.pm),pt=trend(pm,num(cur.auto?.pm?.prev??P?.pm),.05);
   L.push('',`🌫️ 2) คุณภาพอากาศ PM2.5 และการระบายอากาศ\n• สถานีสวนชมน่านเฉลิมพระเกียรติ ต.ในเมือง อ.เมืองพิษณุโลก ${cur.auto?'ค่าเฉลี่ย 24 ชม. ณ':'เวลา'} ${cur.pmTime||'–'} น.`);
-  L.push(pm==null?'• ยังไม่มีข้อมูล':`• ${fmt(pm,1)} มคก./ลบ.ม. ระดับ${PM[pmCls(pm)][1]}${pm>PM_STD?' (เกินมาตรฐาน)':''}${pt.k==='na'?'':' ('+TW[pt.k]+(pt.k==='flat'?'':' '+fmt(Math.abs(pt.d),1))+' จากวันก่อน)'}`);
-  {const v=num(cur.vr);if(v!=null){const X=VR[vrCls(v)],t=trend(v,num(cur.auto?.vr?.prev??P?.vr),.5);L.push(`• อัตราการระบายอากาศ ${Math.round(v).toLocaleString('en-US')} ตร.ม./วินาที ระดับ${X[1]} (${X[4]})${t.k==='na'?'':' '+TW[t.k]+(t.k==='flat'?'':' '+Math.round(Math.abs(t.d)).toLocaleString('en-US'))+' จากวันก่อน'}`)}}
+  L.push(cur.naPm?'• PM2.5: N/A ไม่มีข้อมูล / ประมวลผลไม่ได้':pm==null?'• ยังไม่มีข้อมูล':`• ${fmt(pm,1)} มคก./ลบ.ม. ระดับ${PM[pmCls(pm)][1]}${pm>PM_STD?' (เกินมาตรฐาน)':''}${pt.k==='na'?'':' ('+TW[pt.k]+(pt.k==='flat'?'':' '+fmt(Math.abs(pt.d),1))+' จากวันก่อน)'}`);
+  if(cur.naVr)L.push('• อัตราการระบายอากาศ: N/A ไม่มีข้อมูล / ประมวลผลไม่ได้');
+  else{const v=num(cur.vr);if(v!=null){const X=VR[vrCls(v)],t=trend(v,num(cur.auto?.vr?.prev??P?.vr),.5);L.push(`• อัตราการระบายอากาศ ${Math.round(v).toLocaleString('en-US')} ตร.ม./วินาที ระดับ${X[1]} (${X[4]})${t.k==='na'?'':' '+TW[t.k]+(t.k==='flat'?'':' '+Math.round(Math.abs(t.d)).toLocaleString('en-US'))+' จากวันก่อน'}`)}}
   L.push(`• สะสม ${thShort(C.start)} – ${thShort(C.end)} ค่า PM2.5 เกินมาตรฐาน (> 37.5) จำนวน ${C.pmEx} วัน จากวันที่มีข้อมูล ${C.pmDays} วัน`);
   const LY=lyCum();
   L.push('',`📊 3) เปรียบเทียบห้วงเวลาเดียวกัน ปี ${seasonLbl(cur.date)} กับปี ${seasonLbl(LY.start)}`);
@@ -610,6 +644,25 @@ $('#copyMsg').addEventListener('click',async()=>{try{await navigator.clipboard.w
 function flash(sel,t){const b=$(sel),o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent=t;setTimeout(()=>b.textContent=o,1800)}
 
 /* ---------- preview scale ---------- */
+/* จัดรูปผลการดำเนินการให้ใหญ่ที่สุดโดยไม่ตัดภาพ: เลือกจำนวนคอลัมน์ตามสัดส่วนรูปและพื้นที่ที่เหลือ */
+const PH_AR={};
+function phAr(src){if(PH_AR[src])return PH_AR[src];PH_AR[src]=4/3;const im=new Image();im.onload=()=>{if(im.naturalWidth&&im.naturalHeight){PH_AR[src]=im.naturalWidth/im.naturalHeight;layoutPh()}};im.src=src;return PH_AR[src]}
+function layoutPh(){
+  const ph=document.getElementById('evPh');if(!ph)return;const cells=[...ph.children],n=cells.length;if(!n)return;
+  const ars=cells.map(c=>phAr(c.dataset.src)),W=ph.clientWidth,g=6;
+  let H;
+  if(ph.parentElement.classList.contains('phb')){const ev=ph.parentElement,cw=(W-g*(n-1))/n,h=Math.round(cw/Math.min(...ars));
+    ph.style.height=h+'px';ph.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;ph.style.gridTemplateRows=h+'px';cells.forEach(el=>el.style.gridColumn='');
+    const avail=ev.clientHeight-ev.firstElementChild.offsetHeight-20;   /* พื้นที่ว่างที่เหลือในกรอบ ถ้ามีมากให้ขยายรูปเต็มพื้นที่ */
+    if(avail<=h+24){fit();return}
+    H=avail;ph.style.height=avail+'px';
+  } else H=Math.max(ph.clientHeight,170);
+  let best=null;
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c),cw=(W-g*(c-1))/c,ch=(H-g*(r-1))/r;
+    const area=ars.reduce((s,a)=>{const w=Math.min(cw,ch*a);return s+w*(w/a)},0);if(!best||area>best.area)best={c,r,area}}
+  ph.style.gridTemplateColumns=`repeat(${best.c},minmax(0,1fr))`;ph.style.gridTemplateRows=`repeat(${best.r},minmax(0,1fr))`;
+  cells.forEach((el,i)=>{el.style.gridColumn=(best.c>1&&n%best.c&&i===n-1)?`span ${best.c-(n%best.c)+1}`:''});
+}
 function fit(){const w=$('#pvBox').clientWidth,k=Math.min(1,w/794),s=$('#sheet');$('#wrap').style.transform=`scale(${k})`;$('#shadow').style.width=794*k+'px';$('#shadow').style.height=s.offsetHeight*k+'px'}
 const pvRO=new ResizeObserver(fit);pvRO.observe($('#pvBox'));
 
